@@ -1,0 +1,334 @@
+/* Estilos Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    max-width: 200px;
+    height: auto;
+}
+
+/* Formulário */
+.form-section {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+/* Título da seção de fotos */
+.form-section-title {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 25px;
+}
+
+.form-section-title h2 {
+    color: #00b2e3;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.form-section-title p {
+    color: #666;
+    font-size: 15px;
+}
+
+h1 {
+    color: #00b2e3; /* Cor azul turquesa similar à imagem */
+    margin-bottom: 15px;
+    font-size: 28px;
+    text-align: center;
+}
+
+.form-description {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #444;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #00b2e3;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 178, 227, 0.2);
+}
+
+/* Indicador de carregamento para o campo CEP */
+input.loading {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%2300b2e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    transition: background 0.3s ease;
+}
+
+/* Estilos para upload de fotos */
+.photo-upload {
+    position: relative;
+}
+
+.file-input-container {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+input[type="file"] {
+    padding: 10px;
+    background-color: #f9f9f9;
+    border: 2px dashed #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #00b2e3;
+    background-color: #f0f9fc;
+}
+
+.preview-container {
+    margin-top: 10px;
+    min-height: 150px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.preview-container img {
+    max-width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+}
+
+.preview-container::before {
+    content: 'Prévia da imagem';
+    color: #999;
+    position: absolute;
+    font-size: 14px;
+}
+
+.preview-container.has-image::before {
+    display: none;
+}
+
+/* Espaçamento entre os uploads de fotos */
+.photo-upload + .photo-upload {
+    margin-top: 20px;
+}
+
+.submit-btn {
+    background-color: #00b2e3;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #0095c1;
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal h2 {
+    color: #00b2e3;
+    margin-bottom: 15px;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #777;
+}
+
+.close:hover {
+    color: #333;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .form-section {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    .form-section-title h2 {
+        font-size: 20px;
+    }
+    
+    input, select, .submit-btn, input[type="file"] {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+    
+    .preview-container {
+        min-height: 120px;
+    }
+    
+    .preview-container img {
+        max-height: 120px;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.form-section {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Otimizações para carregamento e desempenho */
+img.logo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    will-change: transform; /* Otimiza renderização */
+    content-visibility: auto; /* Melhora performance de renderização */
+}
+
+/* Otimizações para dispositivos móveis */
+@media (max-width: 480px) {
+    .form-section {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    .form-description {
+        font-size: 14px;
+    }
+    
+    input, select, .submit-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
